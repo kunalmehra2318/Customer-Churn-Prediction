@@ -4,9 +4,13 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-ROOT = Path(__file__).parent
-model = joblib.load(ROOT / "models" / "churn_model.joblib")
-df = pd.read_csv(ROOT / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv")
+model = joblib.load(Path(__file__).parent / "models" / "churn_model.joblib")
+
+# Get the dropdown choices from the saved model
+prepare = model.named_steps["prepare"]
+columns = prepare.transformers_[1][2]
+values = prepare.named_transformers_["cat"].categories_
+choices = {col: vals.tolist() for col, vals in zip(columns, values)}
 
 st.title("Customer Churn Predictor")
 
@@ -21,18 +25,11 @@ customer["TotalCharges"] = st.number_input(
 internet_extras = ["OnlineSecurity", "OnlineBackup", "DeviceProtection",
                    "TechSupport", "StreamingTV", "StreamingMovies"]
 
-for col in df.columns.drop(["customerID", "Churn", *customer]):
-    options = sorted(df[col].unique().tolist())
+for col, options in choices.items():
     if col == "MultipleLines":
-        if customer["PhoneService"] == "No":
-            options = ["No phone service"]
-        else:
-            options = ["No", "Yes"]
+        options = ["No phone service"] if customer["PhoneService"] == "No" else ["No", "Yes"]
     if col in internet_extras:
-        if customer["InternetService"] == "No":
-            options = ["No internet service"]
-        else:
-            options = ["No", "Yes"]
+        options = ["No internet service"] if customer["InternetService"] == "No" else ["No", "Yes"]
     customer[col] = st.selectbox(col, options)
 
 if st.button("Predict"):
