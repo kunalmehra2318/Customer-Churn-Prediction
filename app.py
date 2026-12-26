@@ -12,6 +12,7 @@ columns = prepare.transformers_[1][2]
 values = prepare.named_transformers_["cat"].categories_
 choices = {col: vals.tolist() for col, vals in zip(columns, values)}
 
+st.set_page_config(page_title="Customer Churn Predictor", page_icon="📊")
 st.title("Customer Churn Predictor")
 
 customer = {
