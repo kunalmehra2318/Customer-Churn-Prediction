@@ -1,5 +1,7 @@
 # Customer Churn Prediction
 
+**Live app:** https://kunal-churn-prediction.streamlit.app
+
 Predicts which telecom customers are likely to leave, using the Telco Customer Churn dataset (7,043 customers).
 
 ## Key findings
