@@ -31,3 +31,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe train.py
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+## Churn score analysis
+| Risk level (score) | Customers | Actually churned |
+|---|---|---|
+| Low (0-30) | 601 | 4.5% |
+| Medium (30-50) | 227 | 23.8% |
+| High (50-70) | 208 | 32.7% |
+| Very high (70-100) | 373 | 60.3% |
+
+The score ranks risk and is not an exact probability.
+
+## Other scripts
+- `evaluate.py`: compares three models at three cutoffs
+- `score_report.py`: churn scores by risk level and contract
