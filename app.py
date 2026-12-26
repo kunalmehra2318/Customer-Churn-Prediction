@@ -40,3 +40,4 @@ if st.button("Predict"):
         st.error("Likely to churn")
     else:
         st.success("Likely to stay")
+st.markdown('Made with :heart: by **Kunal** and **Nimeeksha**')
